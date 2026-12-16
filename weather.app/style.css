@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@property --angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+:root {
+    --base: #070b1f;
+    --text: #f4f6ff;
+    --muted: #9aa6cf;
+    --violet: #8b6bff;
+    --sky: #38bdf8;
+    --cool: #60a5fa;
+    --warm: #fb923c;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --radius: 28px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow-x: hidden;
+    font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--base);
+}
+
+/* ---------- Animated aurora background ---------- */
+body::before {
+    content: '';
+    position: fixed;
+    inset: -25%;
+    z-index: -2;
+    background:
+        radial-gradient(40% 40% at 20% 25%, rgba(139, 107, 255, 0.55), transparent 70%),
+        radial-gradient(35% 35% at 80% 20%, rgba(56, 189, 248, 0.45), transparent 70%),
+        radial-gradient(45% 45% at 70% 85%, rgba(236, 72, 153, 0.35), transparent 70%),
+        radial-gradient(35% 35% at 15% 80%, rgba(59, 130, 246, 0.4), transparent 70%);
+    filter: blur(50px);
+    animation: aurora 28s ease-in-out infinite alternate;
+}
+
+/* Soft dotted grid on top of the aurora */
+body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 28px 28px;
+    -webkit-mask-image: radial-gradient(circle at center, #000 20%, transparent 75%);
+    mask-image: radial-gradient(circle at center, #000 20%, transparent 75%);
+}
+
+@keyframes aurora {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+    50%  { transform: translate3d(4%, -3%, 0) rotate(8deg) scale(1.1); }
+    100% { transform: translate3d(-4%, 4%, 0) rotate(-6deg) scale(1.05); }
+}
+
+/* ---------- Card with animated gradient border ---------- */
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    padding: 36px 28px 30px;
+    text-align: center;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.03));
+    border-radius: var(--radius);
+    backdrop-filter: blur(26px) saturate(150%);
+    -webkit-backdrop-filter: blur(26px) saturate(150%);
+    box-shadow:
+        0 40px 80px -30px rgba(2, 6, 30, 0.8),
+        0 0 80px -20px rgba(139, 107, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: conic-gradient(
+        from var(--angle),
+        rgba(255, 255, 255, 0.08) 0%,
+        var(--sky) 15%,
+        var(--violet) 30%,
+        rgba(255, 255, 255, 0.08) 50%,
+        rgba(255, 255, 255, 0.08) 100%
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    pointer-events: none;
+    animation: spin 7s linear infinite;
+}
+
+@keyframes spin {
+    to { --angle: 360deg; }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Heading ---------- */
+#heading {
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    background: linear-gradient(120deg, #ffffff 20%, #b9c6ff 60%, #8fd8ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.container > div:first-child br {
+    display: none;
+}
+
+/* ---------- Search ---------- */
+#city-input {
+    width: 100%;
+    margin-top: 22px;
+    padding: 15px 18px 15px 48px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--text);
+    background-color: rgba(255, 255, 255, 0.07);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%239aa6cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 16px center;
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    outline: none;
+    transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
+}
+
+#city-input::placeholder {
+    color: var(--muted);
+}
+
+#city-input:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+#city-input:focus {
+    background-color: rgba(255, 255, 255, 0.13);
+    border-color: var(--sky);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2), 0 10px 30px -10px rgba(56, 189, 248, 0.5);
+}
+
+input[type='button'] {
+    width: 100%;
+    margin-top: 12px;
+    padding: 15px 18px;
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #fff;
+    cursor: pointer;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(110deg, var(--violet), var(--sky), var(--violet));
+    background-size: 220% 100%;
+    background-position: 0% 0;
+    box-shadow: 0 12px 28px -10px rgba(139, 107, 255, 0.8);
+    transition: background-position 0.6s ease, transform 0.2s, box-shadow 0.2s;
+}
+
+input[type='button']:hover {
+    background-position: 100% 0;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 34px -10px rgba(56, 189, 248, 0.7);
+}
+
+input[type='button']:active {
+    transform: translateY(1px) scale(0.99);
+}
+
+input[type='button']:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+
+/* ---------- Result ---------- */
+.result {
+    margin-top: 30px;
+    padding-top: 28px;
+    border-top: 1px solid var(--glass-border);
+}
+
+#city-name {
+    display: inline-block;
+    padding: 6px 16px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+}
+
+#weather-type {
+    margin-top: 14px;
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 30%, #a5b4ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 24px rgba(139, 107, 255, 0.55));
+}
+
+/* Temperature tiles */
+.result > div:last-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.result h3 {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 18px 10px;
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.25s, background 0.25s, border-color 0.25s;
+}
+
+.result h3:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Colored accent bars: cool for min, warm for max */
+.result h3:nth-child(2)::after,
+.result h3:nth-child(3)::after {
+    content: '';
+    position: absolute;
+    left: 20%;
+    right: 20%;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+}
+
+.result h3:nth-child(2)::after {
+    background: var(--cool);
+    box-shadow: 0 0 14px var(--cool);
+}
+
+.result h3:nth-child(3)::after {
+    background: var(--warm);
+    box-shadow: 0 0 14px var(--warm);
+}
+
+/* Main temperature tile */
+.result h3:first-child {
+    grid-column: 1 / -1;
+    padding: 26px 10px;
+    color: rgba(255, 255, 255, 0.75);
+    background:
+        radial-gradient(circle at 50% 0%, rgba(139, 107, 255, 0.45), transparent 70%),
+        linear-gradient(135deg, rgba(139, 107, 255, 0.2), rgba(56, 189, 248, 0.16));
+    border-color: rgba(255, 255, 255, 0.22);
+}
+
+.result h3 span:first-of-type {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.result h3:first-child span:first-of-type {
+    font-size: 3.8rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-shadow: 0 8px 30px rgba(139, 107, 255, 0.6);
+}
+
+/* Overrides the inline blueviolet on the unit */
+.result h3 span[style] {
+    color: var(--sky) !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ---------- Accessibility & small screens ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media (max-width: 440px) {
+    .container {
+        padding: 28px 20px 24px;
+    }
+
+    #heading {
+        font-size: 1.6rem;
+    }
+
+    #weather-type {
+        font-size: 2.3rem;
+    }
+
+    .result h3:first-child span:first-of-type {
+        font-size: 3rem;
+    }
+}

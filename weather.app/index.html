@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather app</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <h1 id="heading">Weather Manager</h1>
+            <br/>
+            <input type="text" name="city" placeholder="search city" id="city-input" autocomplete="off">
+            <br/>
+            <input type="button" onclick="searchCity()" value="search">
+        </div>
+        <div class="result">
+            <h2 id="city-name">-------</h2>
+            <div>
+                <h1 id="weather-type">-------</h1>
+            </div>
+            <div>
+                <h3>Temp: <span id="temp">--------</span><span style="color: blueviolet;"> ℉</span></h3>
+                <h3>Min Temp: <span id="min-temp">--------</span><span style="color: blueviolet;"> ℉</span></h3>
+                <h3>Max Temp: <span id="max-temp">-------</span><span style="color: blueviolet;"> ℉</span></h3>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
