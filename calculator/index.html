@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+
+  body{
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    overflow:hidden;
+    background:linear-gradient(120deg,#1b1464,#6a11cb,#c2185b,#0f8b8d,#1b1464);
+    background-size:400% 400%;
+    animation:flow 18s ease infinite;
+  }
+  @keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* floating glowing orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(60px);opacity:.55;z-index:0;animation:float 14s ease-in-out infinite}
+  .o1{width:320px;height:320px;background:#ff6ec7;top:-80px;left:-60px}
+  .o2{width:380px;height:380px;background:#00e5ff;bottom:-120px;right:-80px;animation-delay:-5s}
+  .o3{width:240px;height:240px;background:#ffd166;top:55%;left:12%;animation-delay:-9s;opacity:.35}
+  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-50px) scale(1.15)}}
+
+  /* animated heading */
+  .title{
+    position:relative; z-index:1; margin-bottom:22px;
+    font-size:clamp(34px,8vw,52px); font-weight:700; letter-spacing:6px; text-align:center;
+    background:linear-gradient(90deg,#ffffff,#7df9ff,#ff9acb,#ffd166,#ffffff);
+    background-size:300% 100%;
+    -webkit-background-clip:text; background-clip:text;
+    -webkit-text-fill-color:transparent; color:transparent;
+    animation:shine 5s linear infinite, drop .9s ease-out both;
+    filter:drop-shadow(0 0 14px rgba(125,249,255,.55));
+  }
+  @keyframes shine{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+  @keyframes drop{0%{opacity:0;transform:translateY(-30px)}100%{opacity:1;transform:translateY(0)}}
+
+  /* glass calculator */
+  .calculator{
+    position:relative; z-index:1; width:min(92vw,340px); padding:22px;
+    border-radius:30px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.28);
+    backdrop-filter:blur(24px) saturate(160%);
+    -webkit-backdrop-filter:blur(24px) saturate(160%);
+    box-shadow:0 30px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4);
+  }
+
+  .display{
+    height:120px; margin-bottom:20px; padding:14px 18px; border-radius:20px;
+    background:rgba(0,0,0,.28);
+    box-shadow:inset 0 4px 14px rgba(0,0,0,.4);
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-end;
+    overflow:hidden; color:#fff;
+  }
+  #prev{font-size:15px;opacity:.55;min-height:20px;word-break:break-all;text-align:right}
+  #cur{font-size:44px;font-weight:300;text-shadow:0 0 18px rgba(120,220,255,.7);
+       word-break:break-all;text-align:right;line-height:1.1;transition:font-size .15s}
+
+  .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  button{
+    height:62px; border:none; border-radius:50%; cursor:pointer;
+    font-size:22px; color:#fff;
+    background:rgba(255,255,255,.14);
+    border:1px solid rgba(255,255,255,.18);
+    box-shadow:0 6px 14px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .1s, box-shadow .2s, background .2s;
+  }
+  button:hover{background:rgba(255,255,255,.26);box-shadow:0 0 18px rgba(255,255,255,.35)}
+  button:active{transform:scale(.92)}
+  button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+  .op{background:linear-gradient(145deg,#ff9a44,#fc6076);border:none;font-weight:600}
+  .op:hover{background:linear-gradient(145deg,#ffb066,#ff7a8e);box-shadow:0 0 22px rgba(252,96,118,.8)}
+  .util{background:rgba(255,255,255,.28);font-size:18px;font-weight:600}
+  .equal{
+    grid-column:span 2; border-radius:40px;
+    background:linear-gradient(145deg,#00e5ff,#7c4dff); border:none; font-weight:700;
+  }
+  .equal:hover{background:linear-gradient(145deg,#4df0ff,#9a73ff);box-shadow:0 0 24px rgba(0,229,255,.8)}
+
+  @media (prefers-reduced-motion:reduce){
+    body,.orb,.title{animation:none}
+    button{transition:none}
+  }
+</style>
+</head>
+<body>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+  <h1 class="title">Calculator</h1>
+
+  <div class="calculator">
+    <div class="display">
+      <div id="prev"></div>
+      <div id="cur">0</div>
+    </div>
+
+    <div class="keys" id="keys">
+      <button class="util" data-k="clear">CL</button>
+      <button class="util" data-k="del">DEL</button>
+      <button class="op" data-k="%">%</button>
+      <button class="op" data-k="÷">÷</button>
+
+      <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+      <button class="op" data-k="×">×</button>
+
+      <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+      <button class="op" data-k="−">−</button>
+
+      <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+      <button class="op" data-k="+">+</button>
+
+      <button data-k="0">0</button>
+      <button data-k=".">.</button>
+      <button class="equal" data-k="=">=</button>
+    </div>
+  </div>
+
+<script>
+  const curEl  = document.getElementById("cur");
+  const prevEl = document.getElementById("prev");
+  let cur = "", justEvaluated = false;
+  const OPS = ["+","−","×","÷"];
+
+  function render(){
+    curEl.textContent = cur || "0";
+    const n = curEl.textContent.length;
+    curEl.style.fontSize = n > 18 ? "22px" : n > 12 ? "30px" : n > 8 ? "38px" : "44px";
+  }
+
+  function press(k){
+    const last = cur.slice(-1);
+
+    if(k === "clear"){ cur = ""; prevEl.textContent = ""; justEvaluated = false; return render(); }
+    if(k === "del"){ cur = cur.slice(0,-1); justEvaluated = false; return render(); }
+    if(k === "="){ return calculate(); }
+
+    if(OPS.includes(k)){
+      if(!cur && k !== "−") return;
+      if(OPS.includes(last)) cur = cur.slice(0,-1);
+      cur += k; justEvaluated = false; return render();
+    }
+
+    if(k === "%"){
+      if(!cur || OPS.includes(last) || last === "%") return;
+      cur += k; justEvaluated = false; return render();
+    }
+
+    if(justEvaluated){ cur = ""; prevEl.textContent = ""; justEvaluated = false; }
+    if(k === "."){
+      const lastNumber = cur.split(/[+−×÷]/).pop();
+      if(lastNumber.includes(".")) return;
+      if(lastNumber === "") cur += "0";
+    }
+    cur += k; render();
+  }
+
+  function calculate(){
+    if(!cur) return;
+    let expr = cur.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-")
+                  .replace(/(\d+\.?\d*)%/g,"($1/100)");
+    if(OPS.includes(cur.slice(-1))) expr = expr.slice(0,-1);
+
+    if(!/^[\d+\-*/().\s]+$/.test(expr)){ curEl.textContent = "Invalid"; return; }
+
+    try{
+      const result = Function('"use strict"; return (' + expr + ')')();
+      if(!isFinite(result)){ prevEl.textContent = cur; cur = ""; curEl.textContent = "Can't divide by 0"; curEl.style.fontSize = "22px"; return; }
+      prevEl.textContent = cur + " =";
+      cur = String(parseFloat(result.toPrecision(12)));
+      justEvaluated = true; render();
+    }catch(e){
+      curEl.textContent = "Invalid"; cur = "";
+    }
+  }
+
+  document.getElementById("keys").addEventListener("click", e => {
+    const b = e.target.closest("button"); if(b) press(b.dataset.k);
+  });
+
+  document.addEventListener("keydown", e => {
+    const map = {"*":"×","/":"÷","-":"−","+":"+","%":"%",".":".","Enter":"=","=":"=","Backspace":"del","Escape":"clear","c":"clear","C":"clear"};
+    if(/^[0-9]$/.test(e.key)) press(e.key);
+    else if(map[e.key]){ e.preventDefault(); press(map[e.key]); }
+  });
+
+  render();
+</script>
+</body>
+</html>
